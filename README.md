@@ -69,7 +69,7 @@ python3 -I scripts/check_excludes.py
 Local preview (the `site` entry of `.claude/launch.json`):
 
 ```bash
-python3 -m http.server 3561 --directory site
+python3 -m http.server 3561 --bind 0.0.0.0 --directory site
 ```
 
 ## Hosting and deploying
