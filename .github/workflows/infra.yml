@@ -7,8 +7,7 @@ name: "Infra: bunny.net"
 # - Manual run: plan, or apply (main only) followed by a commit of the encrypted state and,
 #   optionally, the smoke test.
 #
-# There is no deploy workflow: site/ is generated on the Mac from ~/Code/id3x/raw (never in the
-# repository) and deployed from there (README, "Deploying").
+# The site is deployed by deploy.yml, from the committed site/ (README, "Hosting and deploying").
 #
 # Repository secrets: BUNNY_API_KEY, TF_VAR_STATE_PASSPHRASE.
 
@@ -131,8 +130,8 @@ jobs:
           git commit -m "Update encrypted OpenTofu state (run ${{ github.run_id }})"
           git push
 
-      # No deploy here: CI cannot build site/. A new (renamed) storage zone starts empty and
-      # must be filled from the Mac (scripts/publish.sh --no-build).
+      # No deploy here: a new (renamed) storage zone starts empty. Fill it by running
+      # "Website: deploy" by hand with the dry run off.
       - name: Smoke test
         if: steps.apply.outcome == 'success' && inputs.smoke_test
         working-directory: .
